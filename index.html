@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sammie-at Balogun — Finance Lead</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --gold: #b8973a;
+    --gold-light: #d4b05a;
+    --muted: #6b6357;
+    --rule: #d6cfc3;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── Grain overlay ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── Layout ─── */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  /* ─── Header ─── */
+  header {
+    padding: 72px 0 48px;
+    border-bottom: 2px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+  }
+
+  h1 span {
+    display: block;
+    color: var(--gold);
+  }
+
+  .header-role {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  .header-badge {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .aca-badge {
+    display: inline-block;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+  }
+
+  .years-badge {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-top: 8px;
+    color: var(--ink);
+  }
+
+  .years-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ─── Sections ─── */
+  section {
+    padding: 52px 0 0;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  section:nth-child(2) { animation-delay: 0.1s; }
+  section:nth-child(3) { animation-delay: 0.2s; }
+  section:nth-child(4) { animation-delay: 0.3s; }
+  section:nth-child(5) { animation-delay: 0.4s; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ─── Bio ─── */
+  .bio {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.18rem;
+    font-weight: 400;
+    line-height: 1.75;
+    color: #2a2520;
+    max-width: 680px;
+  }
+
+  /* ─── Skills chips ─── */
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .chip {
+    background: transparent;
+    border: 1px solid var(--ink);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .chip:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .chip.highlight {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #fff;
+  }
+
+  /* ─── Timeline ─── */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--rule);
+  }
+
+  .job {
+    position: relative;
+    padding-bottom: 36px;
+  }
+
+  .job:last-child { padding-bottom: 0; }
+
+  .job::before {
+    content: '';
+    position: absolute;
+    left: -32px;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1.5px solid var(--gold);
+    transition: background 0.2s;
+  }
+
+  .job:hover::before { background: var(--gold); }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .job-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+
+  .job-period {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  .job-company {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 3px 0 8px;
+  }
+
+  .job-desc {
+    font-size: 13.5px;
+    color: #4a4540;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ─── CTA / Contact strip ─── */
+  .contact-strip {
+    margin-top: 60px;
+    border-top: 2px solid var(--ink);
+    padding-top: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .contact-strip p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    max-width: 420px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn:hover {
+    background: var(--gold);
+    color: #fff;
+  }
+
+  /* ─── Footer ─── */
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ─── Animations ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 580px) {
+    header { grid-template-columns: 1fr; }
+    .header-badge { text-align: left; }
+    .contact-strip { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <p class="header-eyebrow">Finance Professional · Lagos, Nigeria</p>
+      <h1>Sammie-at<span>Balogun</span></h1>
+      <p class="header-role">Finance Lead · Chartered Accountant (ACA) · MBA in-view</p>
+    </div>
+    <div class="header-badge">
+      <span class="aca-badge">ACA</span>
+      <span class="years-badge">10+</span>
+      <span class="years-label">Years Experience</span>
+    </div>
+  </header>
+
+  <!-- BIO -->
+  <section>
+    <p class="section-label">Profile</p>
+    <p class="bio">
+      A focused accounting professional with over a decade of experience maintaining financial records, managing taxation, and delivering strategic advisory. Known for developing accurate spreadsheets, organised reporting, and actionable cost-reduction strategies — while leading teams with clarity and efficiency.
+    </p>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section>
+    <p class="section-label">Areas of Expertise</p>
+    <div class="skills">
+      <span class="chip highlight">Finance & Accounting</span>
+      <span class="chip highlight">Taxation</span>
+      <span class="chip highlight">Payroll Management</span>
+      <span class="chip">Financial Reporting</span>
+      <span class="chip">Bank Reconciliation</span>
+      <span class="chip">VAT & FIRS Compliance</span>
+      <span class="chip">Management Accounts</span>
+      <span class="chip">QuickBooks</span>
+      <span class="chip">Cost Optimisation</span>
+      <span class="chip">Team Leadership</span>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <p class="section-label">Career Timeline</p>
+    <div class="timeline">
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Lead, Finance</span>
+          <span class="job-period">Feb 2025 – Present</span>
+        </div>
+        <p class="job-company">TLP Advisory · Hybrid, Lagos</p>
+        <p class="job-desc">Leading financial operations and strategy at a professional advisory firm, overseeing reporting, compliance, and cross-functional finance functions.</p>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Financial Accountant</span>
+          <span class="job-period">Jan 2021 – Feb 2025 · 4 yrs</span>
+        </div>
+        <p class="job-company">TLP Advisory</p>
+        <p class="job-desc">Managed full-cycle financial accounting, prepared management accounts, and supported client engagements across tax and advisory mandates.</p>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Tax Accountant</span>
+          <span class="job-period">Oct 2019 – Jan 2022 · 2 yrs</span>
+        </div>
+        <p class="job-company">Xgo Technology Limited</p>
+        <p class="job-desc">Handled tax planning, computation, and remittance obligations for a technology firm, ensuring regulatory compliance across all tax categories.</p>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Accountant</span>
+          <span class="job-period">Feb 2018 – Oct 2019 · 1 yr 9 mos</span>
+        </div>
+        <p class="job-company">Green Facilities Limited</p>
+        <p class="job-desc">Managed day-to-day accounting operations, financial statements preparation, and internal reporting for a facilities management company.</p>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Accounts Payable Officer</span>
+          <span class="job-period">May 2014 – Dec 2017 · 3 yrs 8 mos</span>
+        </div>
+        <p class="job-company">Gatimo Ltd (Ruff 'N' Tumble)</p>
+        <p class="job-desc">Processed customer transactions via QuickBooks, managed VAT remittance to FIRS, prepared monthly bank reconciliations across multiple accounts, oversaw retail outlet expense accounts, and managed vendor payments and invoice records.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <div class="contact-strip">
+    <p>Open to strategic finance, tax advisory, and leadership opportunities.</p>
+    <a href="https://www.linkedin.com/in/sammie-at-balogun-aca-51397053/" target="_blank" class="btn">Connect on LinkedIn</a>
+  </div>
+
+  <footer>
+    <span>Sammie-at Balogun ACA</span>
+    <span>Finance · Taxation · Management · Payroll</span>
+  </footer>
+
+</div>
+</body>
+</html>
